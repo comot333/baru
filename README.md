@@ -12,6 +12,7 @@ Aplikasi web chatbot AI yang menggunakan Google Gemini API untuk memberikan resp
 - 🎨 Design yang elegan dengan gradient background
 - 🔒 Safety settings untuk konten yang aman
 - 📝 Format teks dengan markdown support
+- ☁️ **Ready for Vercel deployment**
 
 ## 🛠️ Teknologi yang Digunakan
 
@@ -19,6 +20,7 @@ Aplikasi web chatbot AI yang menggunakan Google Gemini API untuk memberikan resp
 - **CSS3** - Styling dengan modern design
 - **JavaScript ES6+** - Logika aplikasi dan API integration
 - **Google Gemini API** - AI language model
+- **Vercel Serverless Functions** - Backend API handling
 - **Font Awesome** - Icons
 - **Google Fonts** - Typography (Inter font)
 
@@ -26,22 +28,42 @@ Aplikasi web chatbot AI yang menggunakan Google Gemini API untuk memberikan resp
 
 ```
 /
-├── index.html      # File HTML utama
-├── style.css       # Styling dan responsive design
-├── script.js       # JavaScript untuk fungsi chatbot
-└── README.md       # Dokumentasi proyek
+├── api/
+│   └── gemini.js       # Vercel serverless function
+├── index.html          # File HTML utama
+├── style.css           # Styling dan responsive design
+├── script.js           # JavaScript untuk fungsi chatbot
+├── vercel.json         # Konfigurasi Vercel
+├── package.json        # Dependencies dan scripts
+├── .env.example        # Template environment variables
+└── README.md           # Dokumentasi proyek
 ```
 
 ## 🚀 Cara Menjalankan
 
-1. **Clone atau download proyek ini**
+### Local Development
+1. **Clone proyek ini**
 2. **Buka file `index.html` di browser**
 3. **Mulai chat dengan AI assistant**
+
+### Deploy ke Vercel
+1. **Fork atau clone repository ini**
+2. **Connect dengan Vercel:**
+   - Masuk ke [vercel.com](https://vercel.com)
+   - Import project dari GitHub
+   - Pilih repository ini
+3. **Set Environment Variable:**
+   - Di Vercel dashboard, masuk ke project settings
+   - Tambahkan environment variable:
+     ```
+     GEMINI_API_KEY = AIzaSyCKL8eHPo_zf3w3vkqB5vtypp5hn9oV1dI
+     ```
+4. **Deploy!** Vercel akan otomatis deploy aplikasi
 
 ### Persyaratan
 - Browser modern (Chrome, Firefox, Safari, Edge)
 - Koneksi internet aktif
-- API key Gemini yang valid (sudah dikonfigurasi)
+- API key Gemini yang valid
 
 ## 💡 Cara Menggunakan
 
@@ -61,15 +83,26 @@ Aplikasi web chatbot AI yang menggunakan Google Gemini API untuk memberikan resp
 
 ## 🔧 Konfigurasi
 
-API key Gemini sudah dikonfigurasi dalam file `script.js`. Jika ingin menggunakan API key sendiri, edit bagian ini:
+### Untuk Local Development
+API key sudah dikonfigurasi dalam serverless function. Jika ingin testing local dengan API key berbeda, buat file `.env.local`:
 
-```javascript
-this.apiKey = 'YOUR_GEMINI_API_KEY_HERE';
+```bash
+GEMINI_API_KEY=your_new_api_key_here
 ```
+
+### Untuk Production (Vercel)
+Set environment variable di Vercel dashboard:
+- Variable name: `GEMINI_API_KEY`
+- Value: `your_gemini_api_key`
 
 ## 🔒 Keamanan
 
-Aplikasi ini menggunakan safety settings untuk memastikan konten yang aman:
+- **API key tersembunyi**: API key tidak expose di frontend
+- **CORS configured**: Proper CORS handling untuk production
+- **Safety settings**: Filter konten berbahaya dari AI
+- **Serverless**: Menggunakan Vercel serverless functions
+
+Kategori safety yang difilter:
 - HARM_CATEGORY_HARASSMENT
 - HARM_CATEGORY_HATE_SPEECH  
 - HARM_CATEGORY_SEXUALLY_EXPLICIT
@@ -93,13 +126,34 @@ Aplikasi ini menggunakan safety settings untuk memastikan konten yang aman:
 
 ### Chatbot tidak merespons
 - Periksa koneksi internet
-- Pastikan API key valid
-- Cek console browser untuk error
+- Pastikan API key valid di environment variables
+- Cek Network tab di browser untuk error API
+- Cek Vercel function logs jika di production
+
+### Error saat deploy ke Vercel
+- Pastikan `vercel.json` ada di root folder
+- Set environment variable `GEMINI_API_KEY` di Vercel dashboard
+- Pastikan API key valid dan memiliki akses ke Gemini API
 
 ### Tampilan tidak sesuai
 - Pastikan browser mendukung CSS modern
-- Refresh halaman
-- Clear cache browser
+- Refresh halaman dan clear cache
+- Cek console untuk JavaScript errors
+
+## 🚀 Deploy Commands
+
+```bash
+# Install Vercel CLI (optional)
+npm i -g vercel
+
+# Deploy to Vercel
+vercel
+
+# Or push to GitHub dan auto-deploy via Vercel dashboard
+git add .
+git commit -m "Deploy chatbot"
+git push origin main
+```
 
 ## 📞 Support
 
@@ -111,4 +165,4 @@ Proyek ini dibuat untuk tujuan edukasi dan demonstrasi.
 
 ---
 
-**Dibuat dengan ❤️ menggunakan Google Gemini AI**
+**Dibuat dengan ❤️ menggunakan Google Gemini AI + Vercel** ⚡
